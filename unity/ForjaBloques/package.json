@@ -1,0 +1,9 @@
+{
+  "name": "com.forja.bloques",
+  "version": "1.0.0",
+  "displayName": "Forja Bloques",
+  "description": "Programa tus objetos de Unity con bloques al estilo Forja 2D, sin escribir código. Funciona en 2D y 3D, y te muestra el mismo programa escrito en C#.",
+  "unity": "2020.3",
+  "author": { "name": "Forja" },
+  "keywords": [ "bloques", "visual scripting", "forja", "sin código" ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Forja.Bloques.Editor",
+    "rootNamespace": "Forja.EditorTools",
+    "references": [ "Forja.Bloques" ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

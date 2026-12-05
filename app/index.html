@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:">
+<title>Forja 2D</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+
+<!-- ============ MIS JUEGOS ============ -->
+<div id="home" class="screen hub"></div>
+
+<!-- ============ TABLERO DE MAPAS ============ -->
+<div id="board" class="screen" hidden></div>
+
+<!-- ============ EDITOR ============ -->
+<div id="editor" class="screen" hidden>
+  <canvas id="stage"></canvas>
+  <!-- editor de mapa: leftTop (volver + nombre), btns (Ajustes/Datos/Guardar/Probar), ElementBox -->
+  <div class="jtopl" id="topL">
+    <button class="jback" id="backBtn" title="Volver al tablero de mapas"></button>
+    <div class="jname" id="titleBtn" title="Ajustes del mapa"></div>
+    <button class="jhist" id="undoBtn" title="Deshacer (Ctrl+Z)"></button>
+    <button class="jhist redo" id="redoBtn" title="Rehacer (Ctrl+Y)"></button>
+  </div>
+  <div class="jcol" id="edCol"></div>
+  <div id="selBar" class="selbar" hidden></div>
+  <div id="sheet" class="sheet ebox mid">
+    <div class="eboxtop">
+      <button class="layerbtn" id="layerBtn" title="Capas de tiles"></button>
+      <div class="grow"></div>
+      <button class="etog tool" data-tool="caja" title="Seleccionar varios: arrastra un recuadro o toca objetos (S)"></button>
+      <button class="etog tool" data-tool="mover" title="Mover / seleccionar (M)"></button>
+      <button class="etog tool" data-tool="borrar" title="Borrador (E)"></button>
+    </div>
+    <div class="grab" id="grab"><i></i></div>
+    <nav id="catTabs" class="cattabs"></nav>
+    <div id="assetGrid" class="assetgrid"></div>
+  </div>
+  <div id="layerPanel" class="layerpanel" hidden></div>
+</div>
+
+<!-- ============ FICHA DEL RECURSO ============ -->
+<div id="inspector" class="drawer insp4" hidden>
+  <div class="grab rehb" id="inspGrab"><i></i><button class="imenu" id="inspMenu" title="Opciones"></button></div>
+  <div id="inspBody" class="drawerbody"></div>
+</div>
+
+<!-- ============ ESCENA ============ -->
+<div id="sceneDlg" class="drawer" hidden>
+  <div class="grab" data-close="sceneDlg"><i></i></div>
+  <div id="sceneBody" class="drawerbody"></div>
+</div>
+
+<!-- ============ DIBUJO ============ -->
+<div id="painter" class="painter" hidden></div>
+
+<!-- ============ JUGAR ============ -->
+<div id="playLayer" hidden>
+  <div id="gameWrap"><canvas id="game"></canvas></div>
+  <button id="stopBtn" class="sq stop" title="Salir (Esc)" data-ic="close"></button>
+</div>
+
+<div id="shade" hidden></div>
+<div id="menu" class="popmenu" hidden></div>
+<div id="toast" hidden></div>
+<input type="file" id="fileIn" hidden>
+
+<script src="android_bridge.js"></script>
+<script src="forja_sounds.js"></script>
+<script src="forja_arte.js"></script>
+<script src="forja_ui.js"></script>
+<script src="icons.js"></script>
+<script src="assets.js"></script>
+<script src="script_kit.js"></script>
+<script src="csharp.js"></script>
+<script src="shader_fx.js"></script>
+<script src="runtime.js"></script>
+<script src="hub.js"></script>
+<script src="editor.js"></script>
+<script src="native_export.js"></script>
+<script src="inspector.js"></script>
+<script src="script_editor.js"></script>
+<script src="cs_blocks.js"></script>
+<script src="cs_editor.js"></script>
+<script src="board.js"></script>
+<script src="bones.js"></script>
+<script src="anims.js"></script>
+<script src="imgedit.js"></script>
+<script src="objeditor.js"></script>
+<script src="painter2.js"></script>
+</body>
+</html>

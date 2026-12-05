@@ -1,0 +1,41 @@
+name: Compilar Forja 2D (Windows + Android)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forja2D-Windows
+          path: dist/*.exe
+          retention-days: 30
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas de Android (sin Android Studio)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt zipalign apksigner dalvik-exchange libandroid-23-java openjdk-17-jdk-headless
+      - name: Compilar APK
+        run: sh android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forja2D-Android
+          path: Forja2D.apk
+          retention-days: 30

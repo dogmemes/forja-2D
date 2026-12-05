@@ -1,0 +1,6 @@
+{
+  "appId": "com.forja2d.editor",
+  "appName": "Forja 2D",
+  "webDir": "app",
+  "android": { "allowMixedContent": false }
+}
