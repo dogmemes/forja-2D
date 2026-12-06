@@ -23,7 +23,18 @@ function uiThemeSave(t) { try { localStorage.setItem('forja_ui_theme', JSON.stri
 function uiThemeApply(t) {
   const r = document.documentElement.style;
   for (const k in UI_THEME_BASE) { if (t.colors && t.colors[k]) r.setProperty(k, t.colors[k]); else r.removeProperty(k); }
-  document.body && (document.body.style.zoom = t.zoom && t.zoom !== 100 ? (t.zoom / 100) : '');
+  uiZoomApply(t.zoom || 100);
+}
+// tamaño de la interfaz: en PC el zoom de la ventana (webFrame); en el celular / navegador, la escala
+// del viewport. Antes se usaba CSS zoom, que descuadraba los clics en los lienzos y los menús.
+function uiZoomApply(pct) {
+  const f = (pct || 100) / 100;
+  if (document.body) document.body.style.zoom = '';
+  if (window.api && window.api.setZoom) { window.api.setZoom(f); return; }
+  if (window.AndroidBridge && window.AndroidBridge.setUiZoom) { try { window.AndroidBridge.setUiZoom(Math.round(pct || 100)); } catch (e) { } return; }
+  const m = document.querySelector('meta[name=viewport]');
+  if (m) m.setAttribute('content', 'width=device-width, initial-scale=' + f + ', maximum-scale=' + f + ', minimum-scale=' + f + ', user-scalable=no, viewport-fit=cover');
+  setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
 }
 uiThemeApply(uiThemeLoad());
 document.addEventListener('DOMContentLoaded', () => uiThemeApply(uiThemeLoad()));

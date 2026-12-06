@@ -72,6 +72,8 @@ public class MainActivity extends Activity {
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setSupportZoom(false); s.setBuiltInZoomControls(false);
     web.setBackgroundColor(0xff000000);
+    // tamaño de la interfaz (Apariencia > Tamaño): escala de la página guardada, en porcentaje
+    { int z = getSharedPreferences("forja", MODE_PRIVATE).getInt("uiZoom", 100); if (z != 100) web.setInitialScale((int) (z * getResources().getDisplayMetrics().density)); }
     try { s.setOffscreenPreRaster(true); } catch (Throwable t) { }   // más fluido al mover y animar
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -221,6 +223,13 @@ public class MainActivity extends Activity {
 
   // ---------- lo que el editor (JavaScript) puede pedirle a Android ----------
   class Bridge {
+    // Apariencia > Tamaño de la interfaz: se guarda y se recarga la página con la nueva escala
+    @JavascriptInterface public void setUiZoom(int pct) {
+      final int z = Math.max(50, Math.min(200, pct));
+      if (getSharedPreferences("forja", MODE_PRIVATE).getInt("uiZoom", 100) == z) return;
+      getSharedPreferences("forja", MODE_PRIVATE).edit().putInt("uiZoom", z).apply();
+      runOnUiThread(new Runnable() { public void run() { web.setInitialScale(z == 100 ? 0 : (int) (z * getResources().getDisplayMetrics().density)); web.reload(); } });
+    }
     @JavascriptInterface public void saveFile(String name, String b64, String mime) {
       final byte[] d = Base64.decode(b64, Base64.DEFAULT); final String n = name, m = mime;
       runOnUiThread(new Runnable() { public void run() { startSave(n, d, m); } });

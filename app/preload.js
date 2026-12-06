@@ -1,5 +1,7 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
 contextBridge.exposeInMainWorld('api', {
+  // tamaño de la interfaz (Apariencia): zoom de Chromium, que mantiene bien los clics y el lienzo
+  setZoom: (f) => webFrame.setZoomFactor(Math.max(0.5, Math.min(2, +f || 1))),
   save: (o) => ipcRenderer.invoke('save', o),
   open: (o) => ipcRenderer.invoke('open', o),
   exportExe: (o) => ipcRenderer.invoke('exportExe', o),
